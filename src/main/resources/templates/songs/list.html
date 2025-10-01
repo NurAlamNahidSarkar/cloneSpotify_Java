@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Song Search</title>
+</head>
+<body>
+
+<!-- Simple search form (submits to the same page) -->
+<form action="/songs/search" method="get">
+    <div class="search-box">
+        <input type="text"
+               name="title"
+               th:value="${searchQuery}"
+               placeholder="Search songs by title...">
+        <button type="submit">
+            <svg fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                 viewBox="0 0 24 24">
+                <circle cx="11.7669" cy="11.7666" r="8.98856" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18.0186 18.4851L21.5426 22" stroke="currentColor"
+                      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+</form>
+
+<!-- Search results -->
+<div th:if="${songs != null and !songs.isEmpty()}">
+    <h2>Search Results</h2>
+    <ul>
+        <li th:each="song : ${songs}">
+            <span th:text="${song.title}"></span>
+        </li>
+    </ul>
+</div>
+
+<div th:if="${songs != null and songs.isEmpty()}">
+    <p>No songs found matching your search.</p>
+</div>
+
+</body>
+</html>

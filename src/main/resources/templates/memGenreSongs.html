@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Muzik</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <style>
+        /* ========== GLOBAL VARIABLES ========== */
+        :root {
+            --primary-color: #4a6fa5;  /* Navy blue */
+            --primary-light: #6b8cbc;  /* Lighter blue */
+            --secondary-color: #8b9dc3; /* Soft blue */
+            --accent-color: #f5f5f5;   /* Light gray */
+            --dark-color: #2d3436;     /* Dark gray */
+            --light-color: #f8f9fa;    /* Off-white */
+            --card-bg: #ffffff;        /* White */
+            --text-dark: #333333;      /* Dark text */
+            --text-light: #6c757d;     /* Gray text */
+            --section-padding: 3rem 0;
+            --card-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* ========== BASE STYLES ========== */
+        body {
+            background-color: var(--light-color);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 100px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        /* ========== LAYOUT STRUCTURE ========== */
+        .main-container {
+            padding: var(--section-padding);
+            position: relative;
+        }
+
+        .content-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ========== HEADER SECTION ========== */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+            border-radius: 0 0 25px 25px;
+            box-shadow: 0 10px 30px rgba(74, 111, 165, 0.2);
+            text-align: center;
+        }
+
+        .page-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            font-weight: 300;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        /* ========== MUSIC GRID ========== */
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        .music-card {
+            background: var(--card-bg);
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        .music-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(74, 111, 165, 0.15);
+        }
+
+        /* ========== CARD MEDIA ========== */
+        .card-media {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--card-radius) var(--card-radius) 0 0;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .music-card:hover .card-img {
+            transform: scale(1.08);
+        }
+
+        .media-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(74, 111, 165, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .music-card:hover .media-overlay {
+            opacity: 1;
+        }
+
+        .play-action {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .play-action:hover {
+            transform: scale(1.1);
+            background: var(--primary-light);
+            color: white;
+        }
+
+        /* ========== CARD CONTENT ========== */
+        .card-content {
+            padding: 1.25rem;
+        }
+
+        .song-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .song-title:hover {
+            color: var(--primary-color);
+        }
+
+        .artist-info {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+        }
+
+        .artist-info i {
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+            font-size: 0.8rem;
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media (max-width: 992px) {
+            .music-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .music-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .content-section {
+                padding: 0 1rem;
+            }
+
+            .music-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 1rem;
+            }
+
+            .card-img {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== HEADER SECTION ========== -->
+<header class="page-header">
+    <div class="content-section">
+        <h1 class="page-title">Your Music Collection</h1>
+        <p class="page-subtitle">Discover and play your favorite tracks</p>
+    </div>
+</header>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main class="main-container">
+    <div class="content-section">
+        <div class="music-grid">
+            <!-- Thymeleaf loop to generate cards for each song -->
+            <div class="music-card" th:each="song : ${songs}">
+                <div class="card-media">
+                    <img th:src="@{'/uploads/' + ${song.imagePath}}"
+                         class="card-img"
+                         alt="Album cover">
+                    <div class="media-overlay">
+                        <button class="play-action">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <a th:href="@{'/memSongsById/' + ${song.id}}" class="song-title" th:text="${song.title}">Song Title</a>
+                    <div class="artist-info">
+                        <i class="fas fa-user"></i>
+                        <span th:text="${song.artistName}">Artist Name</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Bootstrap JS Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JS -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const playButtons = document.querySelectorAll('.play-action');
+
+        playButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const card = this.closest('.music-card');
+                const songTitle = card.querySelector('.song-title').textContent;
+                const artistName = card.querySelector('.artist-info span').textContent;
+
+                console.log(`Playing: ${songTitle} by ${artistName}`);
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Muzik</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #ff6b6b; /* Light red primary */
+            --primary-light: #ff8e8e; /* Lighter red */
+            --secondary-color: #ffb8b8; /* Very light red */
+            --dark-color: #2d3436;
+            --light-color: #f5f6fa;
+            --card-bg: #ffffff;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+        }
+
+        body {
+            background-color: #fff5f5; /* Very light red background */
+            font-family: 'Poppins', sans-serif;
+            padding-bottom: 80px;
+        }
+
+        .content-wrapper {
+            padding: 2rem 0;
+        }
+
+        .song-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 0 1rem;
+        }
+
+        .song-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(255, 107, 107, 0.1);
+            border: none;
+        }
+
+        .song-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.2);
+        }
+
+        .song-img-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .song-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .song-card:hover .song-img {
+            transform: scale(1.05);
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 107, 107, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .song-card:hover .play-overlay {
+            opacity: 1;
+        }
+
+        .play-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .song-info {
+            padding: 1rem;
+        }
+
+        .song-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+            font-size: 1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .artist-name {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            font-weight: 400;
+        }
+
+        .page-header {
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .page-title {
+            font-weight: 700;
+            font-size: 2rem;
+        }
+
+        .page-subtitle {
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 1.5rem 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .progress-container {
+            flex-grow: 1;
+            margin: 0 1rem;
+        }
+
+        .progress-bar {
+            height: 5px;
+            background-color: var(--primary-color);
+            border-radius: 3px;
+        }
+
+        .volume-control {
+            width: 100px;
+        }
+
+        .control-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.2s ease;
+        }
+
+        .control-btn:hover {
+            color: var(--primary-light);
+            transform: scale(1.1);
+        }
+
+        .now-playing {
+            display: flex;
+            align-items: center;
+            min-width: 200px;
+        }
+
+        .now-playing-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 5px;
+            margin-right: 10px;
+            object-fit: cover;
+        }
+
+        .now-playing-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .now-playing-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 150px;
+        }
+
+        .now-playing-artist {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .song-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+
+            .player-controls {
+                flex-wrap: wrap;
+            }
+
+            .now-playing {
+                order: -1;
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Page Header -->
+<header class="page-header text-center">
+    <div class="container">
+        <h1 class="page-title">Your Music Collection</h1>
+        <p class="page-subtitle">All your favorite songs in one place</p>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="content-wrapper">
+    <div class="container">
+        <div class="song-grid">
+            <!-- Thymeleaf loop to generate cards for each song -->
+            <div class="song-card" th:each="song : ${songs}">
+                <a th:href="@{'/memSongsById/' + ${song.id}}" class="text-decoration-none">
+                    <div class="song-img-container">
+                        <img th:src="@{'/uploads/' + ${song.imagePath}}"
+                             class="song-img"
+                             alt="Song cover">
+                        <div class="play-overlay">
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="song-info">
+                        <h3 class="song-title" th:text="${song.title}">Song Title</h3>
+                        <p class="artist-name" th:text="'by ' + ${song.artistName}">by Artist</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
